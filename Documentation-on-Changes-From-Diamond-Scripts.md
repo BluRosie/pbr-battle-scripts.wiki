@@ -6,7 +6,7 @@
 - [x] 176.s - [same thing here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/176.s#L15)
 - [x] 265.s - [cmd_DB here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/265.s#L23)
 
-'sub_seq_rev' differs in these scripts:
+`sub_seq_rev` differs in these scripts:
 - [ ] 003.s
 - [ ] 007.s
 - [ ] 009.s
