@@ -2,7 +2,7 @@
 
 `be_seq_rev` differs in these scripts, difference noted next to script and checked off when documented:
 - [x] 148.s - [this constant changes from 0x841C to 0x8841C (some other flag is set in VAR_06)](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/148.s#L14)
-- [ ] 168.s
+- [ ] 168.s - [same bit changes in this constant 0x1C to 0x8001C](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/168.s#L18)
 - [ ] 176.s
 - [ ] 265.s
 
