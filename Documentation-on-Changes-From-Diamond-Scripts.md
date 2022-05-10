@@ -8,7 +8,7 @@
 
 `sub_seq_rev` differs in these scripts:
 - [x] 003.s - [run away check is skipped over here, this goto is added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/003.s#L18)
-- [x] 007.s - [some check is replaced here with a check for snore, nightmare, fling, and natural gift](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/007.s#L22-L28)
+- [x] 007.s - [some check is replaced here with a check for snore, nightmare, fling, and natural gift](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/007.s#L22-L28).  heart gold adds [last resort, psycho shift, and fake out on top of that](https://github.com/BluRosie/hgss-moves/blob/gen5/movescripts/battlesubscripts/007.s#L23-L30)
 - old check was ``if IF_NOTMASK, VAR_10, 0x8000, _00DC``
 - [x] 009.s - [this check used to be different](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/009.s#L45-L48)
 - old check was ``if IF_NOTMASK, VAR_06, 0xF000000, _013C``
