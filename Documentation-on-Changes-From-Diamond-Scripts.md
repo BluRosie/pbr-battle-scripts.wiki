@@ -7,7 +7,7 @@
 - [x] 265.s - [cmd_DB here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/265.s#L23) and [here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/265.s#L33)
 
 `sub_seq_rev` differs in these scripts:
-- [ ] 003.s
+- [x] 003.s - [run away check is skipped over here, this goto is added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/003.s#L18)
 - [ ] 007.s
 - [ ] 009.s
 - [ ] 018.s
