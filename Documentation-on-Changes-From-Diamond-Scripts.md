@@ -15,7 +15,7 @@
 - [x] 018.s - [4 cmd_DB added and 2 cmd_DD added to this script](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/018.s).  cmd_DD does not appear to have a heart gold equivalent
 - [x] 021.s - [this 1 hp check was added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/021.s#L29). this is also in [heart gold](https://github.com/BluRosie/hgss-moves/blob/gen5/movescripts/battlesubscripts/021.s#L30)
 - [x] 027.s - [cmd_DD added here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/027.s#L30)
-- [x] 037.s - [check for own tempo and a few other status2 checks taken out that would have been right at the beginning of this one](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/037.s#L11)
+- [x] 037.s - [check for own tempo and a few other status2 checks taken out that would have been right at the beginning of this one](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/037.s#L11).  this script is now identical to the [one in heart gold](https://github.com/BluRosie/hgss-moves/blob/gen5/movescripts/battlesubscripts/037.s)
 - old check taken out:
 ```
     if IF_NOTEQUAL, VAR_05, 0x5, _005C // beginning of the new script
