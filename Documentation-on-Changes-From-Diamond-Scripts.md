@@ -10,7 +10,7 @@
 - [x] 003.s - [run away check is skipped over here, this goto is added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/003.s#L18)
 - [x] 007.s - [some check is replaced here with a check for snore, nightmare, fling, and natural gift](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/007.s#L22-L28).  heart gold adds [last resort, psycho shift, and fake out on top of that](https://github.com/BluRosie/hgss-moves/blob/gen5/movescripts/battlesubscripts/007.s#L23-L30)
 - old check was ``if IF_NOTMASK, VAR_10, 0x8000, _00DC``
-- [x] 009.s - [this check used to be different](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/009.s#L45-L48)
+- [x] 009.s - [this check used to be different](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/009.s#L45-L48).  this is now the same as the [heart gold check](https://github.com/BluRosie/hgss-moves/blob/gen5/movescripts/battlesubscripts/009.s#L46-L49)
 - old check was ``if IF_NOTMASK, VAR_06, 0xF000000, _013C``
 - [x] 018.s - [4 cmd_DB added and 2 cmd_DD added to this script](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/018.s).  cmd_DD does not appear to have a heart gold equivalent
 - [x] 021.s - [this 1 hp check was added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/021.s#L29). this is also in [heart gold](https://github.com/BluRosie/hgss-moves/blob/gen5/movescripts/battlesubscripts/021.s#L30)
