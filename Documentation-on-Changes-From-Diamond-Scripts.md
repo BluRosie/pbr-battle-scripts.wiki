@@ -1,4 +1,4 @@
-`waza_seq_rev` is identical.  Nothing needs to be done
+`waza_seq_rev` is identical to Diamond's (or rather, all of the scripts are)
 
 `be_seq_rev` differs in these scripts, difference noted next to script and checked off when documented:
 - [x] 148.s - [this constant changes from 0x841C to 0x8841C (some other flag is set in VAR_06)](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/be_seq_rev/148.s#L14)
@@ -18,20 +18,20 @@
 - [x] 037.s - [check for own tempo and a few other status2 checks taken out that would have been right at the beginning of this one](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/037.s#L11)
 - old check taken out:
 ```
-    if IF_NOTEQUAL, VAR_05, 0x5, _005C // old beginning
+    if IF_NOTEQUAL, VAR_05, 0x5, _005C // beginning of the new script
     abilitycheck 0x0, BATTLER_ADDL_EFFECT, ABILITY_OWN_TEMPO, _0194 // endscript
     ifmonstat IF_MASK, BATTLER_ADDL_EFFECT, MON_DATA_STATUS_2, 0x7, _0194 // endscript
     if IF_MASK, VAR_SIDE_EFFECT_ACTIVE_BATTLER, 0x8, _0194 // endscript
     goto _0134 // now _00D8
 ```
-- [ ] 055.s
-- [ ] 068.s
-- [ ] 085.s
-- [ ] 089.s
-- [ ] 111.s
-- [ ] 112.s
-- [ ] 134.s
-- [ ] 146.s
-- [ ] 173.s
-- [ ] 179.s
-- [ ] 219.s
+- [x] 055.s - [3 cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/055.s#L53)
+- [x] 068.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/068.s#L28)
+- [x] 085.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/085.s#L25)
+- [x] 089.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/089.s#L28)
+- [x] 111.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/111.s#L28)
+- [x] 112.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/112.s#L21)
+- [x] 134.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/134.s#L40)
+- [x] 146.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/146.s#L22)
+- [x] 173.s - [2 cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/173.s#L17), other [here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/173.s#L26)
+- [x] 179.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/179.s#L22)
+- [x] 219.s - [this cmd_DB added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/219.s#L23)
