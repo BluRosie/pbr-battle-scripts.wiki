@@ -8,12 +8,22 @@
 
 `sub_seq_rev` differs in these scripts:
 - [x] 003.s - [run away check is skipped over here, this goto is added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/003.s#L18)
-- [ ] 007.s
-- [ ] 009.s
-- [ ] 018.s
-- [ ] 021.s
-- [ ] 027.s
-- [ ] 037.s
+- [x] 007.s - [some check is replaced here with a check for snore, nightmare, fling, and natural gift](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/007.s#L22-L28)
+- old check was ``if IF_NOTMASK, VAR_10, 0x8000, _00DC``
+- [x] 009.s - [this check used to be different](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/009.s#L45-L48)
+- old check was ``if IF_NOTMASK, VAR_06, 0xF000000, _013C``
+- [x] 018.s - [4 cmd_DB added and 2 cmd_DD added to this script](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/018.s)
+- [x] 021.s - [this 1 hp check was added](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/021.s#L29)
+- [x] 027.s - [cmd_DD added here](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/027.s#L30)
+- [x] 037.s - [check for own tempo and a few other status2 checks taken out that would have been right at the beginning of this one](https://github.com/BluRosie/pbr-battle-scripts/blob/main/battle_scripts/sub_seq_rev/037.s#L11)
+- old check taken out:
+```
+    if IF_NOTEQUAL, VAR_05, 0x5, _005C // old beginning
+    abilitycheck 0x0, BATTLER_ADDL_EFFECT, ABILITY_OWN_TEMPO, _0194 // endscript
+    ifmonstat IF_MASK, BATTLER_ADDL_EFFECT, MON_DATA_STATUS_2, 0x7, _0194 // endscript
+    if IF_MASK, VAR_SIDE_EFFECT_ACTIVE_BATTLER, 0x8, _0194 // endscript
+    goto _0134 // now _00D8
+```
 - [ ] 055.s
 - [ ] 068.s
 - [ ] 085.s
