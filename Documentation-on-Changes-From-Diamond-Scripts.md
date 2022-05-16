@@ -1,3 +1,6 @@
+For all intents and purposes, the only differences that I am considering as somewhat significant are the new commands.  Even then, they don't change the flow of the scripts and it seems as if they can be safely ignored or that it triggers some sort of action to happen with the models.
+
+
 `waza_seq_rev` is identical to Diamond's (or rather, all of the scripts are)
 
 `be_seq_rev` differs in these scripts, difference noted next to script and checked off when documented:
