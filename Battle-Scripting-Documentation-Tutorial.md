@@ -1857,8 +1857,6 @@ description of what commandName does with "param1", "param2"", etc. in quotation
 - ...
 - description of what paramN does/is
 
-address: 0x[command's code's address]
-
 relevant defines, if applicable, primarily C style
 ```
 </details>
@@ -1868,8 +1866,6 @@ relevant defines, if applicable, primarily C style
 ```
 startencounter
 initializes battle information.  not much is known on this command, and the name is speculative
-
-address: 0x0223CFB8
 ```
 </details>
 <details>
@@ -1879,8 +1875,6 @@ address: 0x0223CFB8
 pokemonencounter battler
 initalizes wild information.  not much is known on this command, and the name is speculative
 - battler is the pokémon that is being initialized, i.e. is called twice for doubles
-
-address: 0x0223CFD0
 ```
 </details>
 <details>
@@ -1890,8 +1884,6 @@ address: 0x0223CFD0
 pokemonslidein battler
 queues up the animation for the pokémon sliding in as in a wild battle.
 - battler is the pokémon sliding in
-
-address: 0x0223D04C
 ```
 </details>
 <details>
@@ -1901,8 +1893,6 @@ address: 0x0223D04C
 pokemonappear battler
 sends out the pokémon from the poké ball it is in, solely initializing the sprite.  not much is known on this command, and the name is speculative
 - battler is the pokémon being sent out
-
-address: 0x0223D20C
 ```
 </details>
 <details>
@@ -1912,8 +1902,6 @@ address: 0x0223D20C
 returnpokemon battler
 returns the pokémon to the trainer in its ball.  not much is known on this command, and the name is speculative
 - battler is the pokémon returning
-
-address: 0x0223D3E8
 ```
 </details>
 <details>
@@ -1923,8 +1911,6 @@ address: 0x0223D3E8
 deletepokemon battler
 deletes the sprite of battler.  not much is known on this command, and the name is speculative
 - battler is the pokémon whose sprite is being deleted
-
-address: 0x0223D4A8
 ```
 </details>
 <details>
@@ -1934,8 +1920,6 @@ address: 0x0223D4A8
 starttrainerencounter battler
 initalizes the trainer party.  not much is known on this command, and the name is speculative
 - battler is the trainer being initialized
-
-address: 0x0223D4D4
 ```
 </details>
 <details>
@@ -1946,8 +1930,6 @@ throwpokeball battler, type
 throws a poké ball at the enemy.
 - battler is always "BATTLER_PLAYER" or "BATTLER_OPPONENT" depending on where the ball is being thrown from
 - type is the animation to be played
-
-address: 0x0223D5F0
 
 type enumerations:
 #define THROWPOKEBALL_TYPE_SEND_OUT_MON 0
@@ -1964,8 +1946,6 @@ type enumerations:
 preparetrainerslide battler
 load in the gfx for the trainer.  not much is known on this command, and the name is speculative
 - battler is the trainer position about to slide in
-
-address: 0x0223D700
 ```
 </details>
 <details>
@@ -1976,8 +1956,6 @@ trainerslidein battler, pos
 not much is known on this command, and the name is speculative
 - battler is the trainer sliding in
 - pos is where the trainer is sliding to
-
-address: 0x0223D8B0
 ```
 </details>
 <details>
@@ -1986,8 +1964,6 @@ address: 0x0223D8B0
 ```
 backgroundslidein
 not much is known on this command, and the name is speculative
-
-address: 0x0223DA48
 ```
 </details>
 <details>
@@ -1997,8 +1973,6 @@ address: 0x0223DA48
 hpgaugeslidein battler
 slides in the hp gauge, printing all of the new information for the mon on the gauge as well
 - battler is the hp gauge sliding in
-
-address: 0x0223DA74
 ```
 </details>
 <details>
@@ -2008,8 +1982,6 @@ address: 0x0223DA74
 hpgaugeslidewait battler
 not much is known on this command, and the name is speculative
 - battler is the hp gauge sliding in to wait for
-
-address: 0x0223DB2C
 ```
 </details>
 <details>
@@ -2019,8 +1991,6 @@ address: 0x0223DB2C
 preparehpgaugeslide
 not much is known on this command, and the name is speculative
 - battler is the hp gauge to initialize to slide in
-
-address: 0x0223DBF4
 ```
 </details>
 <details>
@@ -2029,8 +1999,6 @@ address: 0x0223DBF4
 ```
 waitmessage
 pause script execution until current message is done printing.  not just done for messages, also used for various states that take up time that script execution needs to pause for (although not animations).
-
-address: 0x0223DCAC
 ```
 </details>
 <details>
@@ -2039,8 +2007,6 @@ address: 0x0223DCAC
 ```
 damagecalc
 the basic damage calculator.  called for all damaging moves, but will disable itself if a separate damage calc is detected
-
-address: 0x0223DE4C
 ```
 </details>
 <details>
@@ -2049,8 +2015,6 @@ address: 0x0223DE4C
 ```
 damagecalc2
 not much is known on this command, and the name is speculative
-
-address: 0x0223DE84
 ```
 </details>
 <details>
@@ -2059,8 +2023,6 @@ address: 0x0223DE84
 ```
 printattackmessage
 prints the current attack message from a027 file 003 (data/text/003.txt).
-
-address: 0x0223DEB0
 ```
 </details>
 <details>
@@ -2074,8 +2036,6 @@ prints a message
 - the battlers determine which battlers on the field to grab information to buffer strings from
   - the tag detemines how many battlers are specified--"NaN" signifies that no battler will be built from that parameter
     - this is because of a limitation with armips where i can't overload a macro name to have different types
-
-address: 0x0223DEF0
 
 message tags:
 #define TAG_NONE                        (0)     //nothing
@@ -2158,8 +2118,6 @@ prints a message, can't seem to tell the difference between this and printmessag
 - the battlers determine which battlers on the field to grab information to buffer strings from
   - the tag detemines how many battlers are specified--"NaN" signifies that no battler will be built from that parameter
     - this is because of a limitation with armips where i can't overload a macro name to have different types
-
-address: 0x0223DF24
 ```
 </details>
 <details>
@@ -2168,8 +2126,6 @@ address: 0x0223DF24
 ```
 printpreparedmessage
 prints the message prepared by "preparemessage"
-
-address: 0x0223DF64
 ```
 </details>
 <details>
@@ -2182,8 +2138,6 @@ prepares a message to be used by printpreparedmessage
 - tag determines the strings that are buffered in which order from the Pokémon on the field.  tags are enumerated in "printmessage"
 - the battlers determine which battlers on the field to grab information to buffer strings from
   - the tag detemines how many battlers are specified--"NaN" signifies that no battler will be built from that parameter
-
-address: 0x0223DF84
 
 see printmessage for tag id documentation
 ```
@@ -2200,34 +2154,26 @@ prints "Your team’s {STRVAR_1 6, 0, 0}\nwore off!" or "The foe’s {STRVAR_1 6
 - tag determines the strings that are buffered in which order from the Pokémon on the field.  tags are enumerated in "printmessage"
 - the battlers determine which battlers on the field to grab information to buffer strings from
   - the tag detemines how many battlers are specified--"NaN" signifies that no battler will be built from that parameter
-
-address: 0x0223DFB0
 ```
 </details>
 <details>
-<summary>seteffectprimary  - 0x17 (suggested name: playanimation)</summary>
+<summary>playanimation - 0x17</summary>
 
 ```
-seteffectprimary battler
-a more accurate name would be "playanimation," will work on fixing this.
+playanimation battler
 plays the current attack's animation based on "battler"
 - battler is the primary battler to base the animation on
-
-address: 0x0223E004
 ```
 </details>
 <details>
-<summary>seteffectsecondary  - 0x18 (suggested name: playanimation2)</summary>
+<summary>playanimation2 - 0x18</summary>
 
 ```
-seteffectsecondary battler, attacker, defender
-a more accurate name would be "playanimation2," will work on fixing this.
+playanimation2 battler, attacker, defender
 plays the current attack's animation based on "battler".  notably, transform only works under this for some reason.
 - battler is the primary battler to base the animation on
 - attacker is the battler used as the attacker
 - defender is the battler used as the defender
-
-address: 0x0223E080
 ```
 </details>
 <details>
@@ -2237,8 +2183,6 @@ address: 0x0223E080
 monflicker battler
 makes "battler" flicker as if hit
 - battler is the Pokémon to flicker
-
-address: 0x0223E12C
 ```
 </details>
 <details>
@@ -2248,8 +2192,6 @@ address: 0x0223E12C
 datahpupdate battler
 updates the information on the "battler"'s hp bar, specifically the hp data
 - battler is the owner of the hp data to update
-
-address: 0x0223E160
 ```
 </details>
 <details>
@@ -2259,8 +2201,6 @@ address: 0x0223E160
 healthbarupdate battler
 updates "battler"'s hp bar
 - battler is the battler that has the hp bar to update
-
-address: 0x0223E200
 ```
 </details>
 <details>
@@ -2270,8 +2210,6 @@ address: 0x0223E200
 tryfaintmon battler
 tries to faint "battler".  nothing happens if fails, the mon will slide down otherwise
 - battler is the mon to faint
-
-address: 0x0223E22C
 ```
 </details>
 <details>
@@ -2280,8 +2218,6 @@ address: 0x0223E22C
 ```
 dofaintanimation
 i believe it plays the animation that drags down BATTLER_FAINTED as written to by "tryfaintmon"
-
-address: 0x0223E290
 ```
 </details>
 <details>
@@ -2291,8 +2227,6 @@ address: 0x0223E290
 wait time
 pause script execution for "time" frames
 - time is the amount of frames to pause for
-
-address: 0x0223E2F0
 ```
 </details>
 <details>
@@ -2303,8 +2237,6 @@ playse battler, id
 play sound effect "id" with pan based on "battler"
 - battler is the battler that the sound effect will be biased towards depending on which side of the field it is on
 - id is the sound effect id to play
-
-address: 0x0223E38C
 ```
 </details>
 <details>
@@ -2317,8 +2249,6 @@ conditional flow command
 - var is the variable with the value to test
 - value is the argument for the operator, always a constant for if
 - address is the destination that the script will jump to if the if operator returns true
-
-address: 0x0223E3C4
 
 if conditional operators:
 #define IF_EQUAL    0 // var == value
@@ -2341,8 +2271,6 @@ jump to "address" if the "battler"'s stat designated by "field" is related to "v
 - field is the data to grab from.  enumerations below
 - value is the value to check against, used in the operator calculations as they appear in "if"
 - address is the location to jump to when the if is true
-
-address: 0x0223E474
 
 ifmonstat fields:
 #define MON_DATA_SPECIES (0)
@@ -2453,8 +2381,6 @@ ifmonstat fields:
 ```
 fadeout
 fades the battle in preparation for the battle ending and whatever else to take over
-
-address: 0x0223E52C
 ```
 </details>
 <details>
@@ -2464,8 +2390,6 @@ address: 0x0223E52C
 jumptosubseq id
 jumps to the sub_seq_rev script "id" without return (whereas gotosubscript and gotosubscript2 will return upon completion)
 - id is the sub_seq_rev script to jump to
-
-address: 0x0223E548
 ```
 </details>
 <details>
@@ -2474,8 +2398,6 @@ address: 0x0223E548
 ```
 jumptocurmoveeffectscript
 jumps to the current move's be_seq_rev script.  most of the waza_seq_rev scripts are just this command.
-
-address: 0x0223E568
 ```
 </details>
 <details>
@@ -2485,8 +2407,6 @@ address: 0x0223E568
 jumptoeffectscript id
 jumps to be_seq_rev "id"
 - id is the be_seq_rev script to jump to
-
-address: 0x0223E594
 ```
 </details>
 <details>
@@ -2495,8 +2415,6 @@ address: 0x0223E594
 ```
 critcalc
 calculates the critical multiplier (set to 1 in the case that there isn't one)
-
-address: 0x0223E63C
 ```
 </details>
 <details>
@@ -2506,8 +2424,6 @@ address: 0x0223E63C
 shouldgetexp address
 used in sub_seq_rev script 276 to determine if any pokemon should get experience, jumps to "address" otherwise.  this is also the command that calculates experience for some reason.
 - address is the address to jump to if nobody gets experience
-
-address: 0x0223E6A0
 ```
 </details>
 <details>
@@ -2516,8 +2432,6 @@ address: 0x0223E6A0
 ```
 initexpget
 initializes the experience distribution loop
-
-address: 0x0223E81C
 ```
 </details>
 <details>
@@ -2526,8 +2440,6 @@ address: 0x0223E81C
 ```
 getexp
 grabs the experience value and places it in a string variable
-
-address: 0x0223E85C
 ```
 </details>
 <details>
@@ -2537,8 +2449,6 @@ address: 0x0223E85C
 getexploop address
 loops back to "address" if there is still exp to distribute
 - address is the address to jump to if there is still exp. to distribute
-
-address: 0x0223E888
 ```
 </details>
 <details>
@@ -2547,8 +2457,6 @@ address: 0x0223E888
 ```
 showmonlist
 shows the player's party, typically for switching
-
-address: 0x0223E8A0
 ```
 </details>
 <details>
@@ -2557,8 +2465,6 @@ address: 0x0223E8A0
 ```
 waitformonselection
 pauses the script execution for the player's selection in their party
-
-address: 0x0223E978
 ```
 </details>
 <details>
@@ -2568,8 +2474,6 @@ address: 0x0223E978
 switchindataupdate battler
 updates the battlemon data for pokemon that switch in in the "battler" position
 - battler is the battler that is switching in
-
-address: 0x0223EAA0
 ```
 </details>
 <details>
@@ -2579,8 +2483,6 @@ address: 0x0223EAA0
 jumpifcantswitch addres
 jumps to "address" if the pokemon can't switch for whatever reason
 - "address" is the destination to jump to if the pokemon can't switch
-
-address: 0x0223EB40
 ```
 </details>
 <details>
@@ -2590,8 +2492,6 @@ address: 0x0223EB40
 initcapture num
 not much is known on this command, and the name is speculative
 - "num" is unknown
-
-address: 0x0223EB88
 ```
 </details>
 <details>
@@ -2600,8 +2500,6 @@ address: 0x0223EB88
 ```
 capturemon
 not much is known on this command, and the name is speculative
-
-address: 0x0223EBE4
 ```
 </details>
 <details>
@@ -2614,8 +2512,6 @@ sets the amount of times that a multi-hit move hits based on "mode".  "num" is e
   - 0 is anywhere from 2 to 5
   - nonzero amount guarantees that amount of hits.  i.e. double hit, with be_seq_rev 44, has "setmultihit 0x2, 0xFD" which guarantees 2 hits.
 - num is either 0xFD normally or 0xDD in triple kick's case
-
-address: 0x0223EC10
 ```
 </details>
 <details>
@@ -2627,8 +2523,6 @@ perform math operations on "var" using a constant "value"
 - operator is the math operation done on the variable
 - var is the variable to change
 - value is the argument for the operator
-
-address: 0x0223EC84
 
 changevar operators:
 #define VAR_OP_SET         ( 7) // var = value;
@@ -2656,23 +2550,18 @@ buffers the messages for a stat being changed, either lowered or increased
 - address1 is the failure address for if the stat won't change and a message needs to be printed
 - address2 is the failure address for if the stat won't change and a message doesn't need to be printed (like an ability canceling out)
 - address3 is the failure address for a specific circumstance that i am not sure of as of yet
-
-address: 0x0223ED78
 ```
 </details>
 <details>
-<summary>changevartomonvalue - 0x34 (suggested name:  changemondatabyvalue)</summary>
+<summary>changemondatabyvalue - 0x34</summary>
 
 ```
-changevartomonvalue operator, battler, field, value
-a more accurate name would be "changemondatabyvalue," will work on fixing this.
+changemondatabyvalue operator, battler, field, value
 changes mon data "field" by "value" as specified by "operator"
 - operator is the same as the "changevar" operators
 - battler is the battler to grab the data from
 - field is the data to grab/set from the battler, same as "ifmonstat"
 - value is the argument for the operator
-
-address: 0x0223F38C
 ```
 </details>
 <details>
@@ -2681,8 +2570,6 @@ address: 0x0223F38C
 ```
 clearstatus2 battler, value
 unused command
-
-address: 0x0223F4B0
 ```
 </details>
 <details>
@@ -2693,8 +2580,6 @@ togglevanish battler, bool
 toggles the visibility of the sprite belonging to "battler" based on "bool", invisible if "bool" is 1, visible if "bool" is 0
 - battler is the battler whose sprite to manipulate
 - bool determines whether or not the sprite is made invisible (1) or visible (0)
-
-address: 0x0223F4EC
 ```
 </details>
 <details>
@@ -2707,8 +2592,6 @@ jump to "destination" if "battler" has or doesn't have "ability" based on "check
 - battler is the battler whose ability to check
 - ability is the ability to check for
 - destination is where to jump if the check succeeds
-
-address: 0x0223F524
 ```
 </details>
 <details>
@@ -2719,8 +2602,6 @@ random range, start
 chooses a random number between "start" and "start"+"range" inclusive, storing it in VAR_09
 - range is the range of numbers above "start" to choose from
 - start is the beginning of the random numbers to choose from
-
-address: 0x0223F5E4
 ```
 </details>
 <details>
@@ -2733,24 +2614,19 @@ changevar except the constant is now a battle variable
 - destvar is a variable that may or may not hold a value already that will be changed
 - srcvar is a variable that operator uses to complete its operation
 
-address: 0x0223F61C
-
 see changevar for operator enumerations
 ```
 </details>
 <details>
-<summary>changevartomonvalue2 - 0x3A (suggested name:  changemondatabyvar)</summary>
+<summary>changemondatabyvar - 0x3A</summary>
 
 ```
-changevartomonvalue2 operator, battler, field, var
-a more accurate name would be "changemondatabyvar," will work on fixing this.
+changemondatabyvar operator, battler, field, var
 changes mon data "field" by "var"'s value as specified by "operator"
 - operator is the same as the "changevar" operators.  if looking to set the var to the mon data field, use VAR_OP_GET_RESULT
 - battler is the battler to grab the data from
 - field is the data to grab/set from the battler
 - var is the variable the engine grabs from to manipulate the mon data field
-
-address: 0x0223F734
 ```
 </details>
 <details>
@@ -2760,8 +2636,6 @@ address: 0x0223F734
 goto address
 moves script execution to "address" without return
 - address is the location to jump to
-
-address: 0x0223F894
 ```
 </details>
 <details>
@@ -2771,8 +2645,6 @@ address: 0x0223F894
 gotosubscript num
 calls sub_seq_rev script "num".  returns to the caller after an endscript is reached
 - num is the index of the sub_seq_rev script to jump to
-
-address: 0x0223F8B4
 ```
 </details>
 <details>
@@ -2782,18 +2654,14 @@ address: 0x0223F8B4
 gotosubscript2 var
 calls sub_seq_rev script that is the value of "var".  returns to the caller after an endscript is reached
 - var is the variable holding the index of the sub_seq_rev script to jump to
-
-address: 0x0223F8D4
 ```
 </details>
 <details>
-<summary>checkifchatot - 0x3E (suggested name: setmovetomirrormove)</summary>
+<summary>setmovetomirrormove - 0x3E</summary>
 
 ```
-checkifchatot
+setmovetomirrormove
 sets current move to one that mirror move has copied and immediately jumps to its effect script.  if the command fails, the script continues, otherwise the new move is run
-
-address: 0x0223F904
 ```
 </details>
 <details>
@@ -2802,8 +2670,6 @@ address: 0x0223F904
 ```
 sethaze
 sets all stat changes of all pokemon to neutral 6 (+0)
-
-address: 0x0223FA1C
 ```
 </details>
 <details>
@@ -2813,8 +2679,6 @@ address: 0x0223FA1C
 setsomeflag battler
 not sure what this command does
 - battler is the battler whose flag to set (?)
-
-address: 0x0223FA6C
 ```
 </details>
 <details>
@@ -2824,8 +2688,6 @@ address: 0x0223FA6C
 clearsomeflag battler
 undoes the effects of "setsomeflag".  not sure what this command does
 - battler is the battler whose flag to clear (?)
-
-address: 0x0223FA98
 ```
 </details>
 <details>
@@ -2836,8 +2698,6 @@ setstatusicon battler, icon
 appears to set the icon in the hp gauge
 - battler is the battler whose gauge to manipulate
 - icon is the status to set
-
-address: 0x0223FAC4
 ```
 </details>
 <details>
@@ -2848,8 +2708,6 @@ trainermessage battler, type
 i believe this command prints the trainer message after it slides in and such
 - battler is the trainer to print a message from
 - type determines if the message is a slide-in message, a battle ending message, etc.
-
-address: 0x0223FAFC
 ```
 </details>
 <details>
@@ -2858,8 +2716,6 @@ address: 0x0223FAFC
 ```
 calcmoney
 calculates the amount of money that the player gets for winning the battle
-
-address: 0x0223FC4C
 ```
 </details>
 <details>
@@ -2870,8 +2726,6 @@ setstatus2effect battler, value
 sets status2 "value" bits for "battler" (condition2 in the BattlePokemon structure)
 - battler is the battler to grab status2 from
 - value comprises the bits to set in status2
-
-address: 0x0223FCDC
 ```
 </details>
 <details>
@@ -2883,8 +2737,6 @@ sets status2 "value" bits for "battler2" (condition2 in the BattlePokemon struct
 - battler1 is the attacker
 - battler2 is the battler to grab status2 from
 - value comprises the bits to set in status2
-
-address: 0x0223FD40
 ```
 </details>
 <details>
@@ -2895,8 +2747,6 @@ setstatus2effect3 battler, var
 sets status2 "var" bits for "battler" (condition2 in the BattlePokemon structure)
 - battler is the battler to grab status2 from
 - var has a value of the bits to set in status2
-
-address: 0x0223FDCC
 ```
 </details>
 <details>
@@ -2906,8 +2756,6 @@ address: 0x0223FDCC
 returnmessage battler
 plays the message that returns "battler" to its poke ball
 - battler is the battler returning to its poke ball
-
-address: 0x0223FE3C
 ```
 </details>
 <details>
@@ -2917,8 +2765,6 @@ address: 0x0223FE3C
 sentoutmessage battler
 plays the message that sends out "battler" from its poke ball
 - battler is the battler being sent out of its poke ball
-
-address: 0x0223FE74
 ```
 </details>
 <details>
@@ -2928,8 +2774,6 @@ address: 0x0223FE74
 encountermessage battler
 plays the message that prints when the trainers have slid in
 - battler is the battler being sent out of its poke ball
-
-address: 0x0223FEAC
 ```
 </details>
 <details>
@@ -2939,8 +2783,6 @@ address: 0x0223FEAC
 encountermessage2 battler
 not sure what this command does.  seems to be similar to "encountermessage"
 - battler is the battler being sent out of its poke ball
-
-address: 0x0223FED8
 ```
 </details>
 <details>
@@ -2950,8 +2792,6 @@ address: 0x0223FED8
 trainermessage2 var
 i believe this command prints the trainer message after it slides in and such.  like "trainermessage", but var-based
 - var contains the value of the trainer to print a message from
-
-address: 0x0223FF04
 ```
 </details>
 <details>
@@ -2961,8 +2801,6 @@ address: 0x0223FF04
 tryconversion address
 attempts to do conversion's effect, jumping to "address" if it fails
 - address is where the script jumps to if the command fails
-
-address: 0x0223FF34
 ```
 </details>
 <details>
@@ -2975,8 +2813,6 @@ jump to "address" if "var1" is related to "var2" as determined by "operator"
 - var1 is a var to compare
 - var2 is another var to compare against (i.e. IF_LESSTHAN is true if var1 < var2)
 - address is the location to jump to when the if is true
-
-address: 0x022400B0
 ```
 </details>
 <details>
@@ -2991,8 +2827,6 @@ jump to "address" if the "battler"'s stat designated by "field" is related to "v
 - field is the data to grab from.  enumerations below
 - variable is the variable to check against, used in the operator calculations as they appear in "if"
 - address is the location to jump to when the if is true
-
-address: 0x0224017C
 ```
 </details>
 <details>
@@ -3001,8 +2835,6 @@ address: 0x0224017C
 ```
 dopayday
 stores payday money dropped in VAR_22
-
-address: 0x02240250
 ```
 </details>
 <details>
@@ -3012,8 +2844,6 @@ address: 0x02240250
 setlightscreen address
 try and set light screen, jump to "address" if the command fails
 - address is where the script jumps to if the command fails
-
-address: 0x022402A0
 ```
 </details>
 <details>
@@ -3023,8 +2853,6 @@ address: 0x022402A0
 setreflect address
 try and set reflect, jump to "address" if the command fails
 - address is where the script jumps to if the command fails
-
-address: 0x02240380
 ```
 </details>
 <details>
@@ -3034,8 +2862,6 @@ address: 0x02240380
 setmist
 try and set mist, jump to "address" if the command fails
 - address is where the script jumps to if the command fails
-
-address: 0x02240460
 ```
 </details>
 <details>
@@ -3044,8 +2870,6 @@ address: 0x02240460
 ```
 tryonehitko
 the accuracy calculator for one-hit KO moves
-
-address: 0x022404E0
 ```
 </details>
 <details>
@@ -3057,8 +2881,6 @@ sets damage to be "var" / "value"
 often used for setting the damage to 1/8 the max hp or similar
 - var is the numerator in the division
 - value is the denominator in the division
-
-address: 0x022406D4
 ```
 </details>
 <details>
@@ -3069,8 +2891,6 @@ damagediv2 var1, var2
 sets damage to be "var1" / "var2"
 - var1 is the denominator in the division
 - var2 is the numerator in the division
-
-address: 0x0224070C
 ```
 </details>
 <details>
@@ -3080,8 +2900,6 @@ address: 0x0224070C
 trymimic address
 tries to execute mimic's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02240764
 ```
 </details>
 <details>
@@ -3090,8 +2908,6 @@ address: 0x02240764
 ```
 metronome
 sets work move to random move, checks to see if it's valid, then jumps to its effect script
-
-address: 0x0224089C
 ```
 </details>
 <details>
@@ -3101,8 +2917,6 @@ address: 0x0224089C
 trydisable address
 tries to execute disable's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022408FC
 ```
 </details>
 <details>
@@ -3111,8 +2925,6 @@ address: 0x022408FC
 ```
 counter
 executes counter's effect, including the failure mode
-
-address: 0x022409B8
 ```
 </details>
 <details>
@@ -3121,8 +2933,6 @@ address: 0x022409B8
 ```
 mirrorcoat
 executes mirror coat's effect, including the failure mode
-
-address: 0x02240AB4
 ```
 </details>
 <details>
@@ -3132,8 +2942,6 @@ address: 0x02240AB4
 tryencore address
 tries to execute encore's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02240BB0
 ```
 </details>
 <details>
@@ -3143,8 +2951,6 @@ address: 0x02240BB0
 tryconversion2 address
 tries to execute conversion2's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02240C98
 ```
 </details>
 <details>
@@ -3154,8 +2960,6 @@ address: 0x02240C98
 trysketch address
 tries to execute sketch's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02240E58
 ```
 </details>
 <details>
@@ -3165,8 +2969,6 @@ address: 0x02240E58
 trysleeptalk address
 tries to execute sleep talk's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02240F7C
 ```
 </details>
 <details>
@@ -3175,8 +2977,6 @@ address: 0x02240F7C
 ```
 flaildamagecalc
 alternate damage calculator for flail
-
-address: 0x02241048
 ```
 </details>
 <details>
@@ -3186,8 +2986,6 @@ address: 0x02241048
 tryspite address
 tries to execute spite's effect
 - address is where the script jumps to if the command fails
-
-address: 0x0224109C
 ```
 </details>
 <details>
@@ -3196,8 +2994,6 @@ address: 0x0224109C
 ```
 healbell
 executes heal bell's effect.  turns VAR_09 into a bitfield depending on if the attacker and attacker's partner need to be healed
-
-address: 0x02241140
 ```
 </details>
 <details>
@@ -3207,19 +3003,15 @@ address: 0x02241140
 trythief address
 tries to execute thief's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02241290
 ```
 </details>
 <details>
-<summary>willprotectwork - 0x64 (suggested name: tryprotect)</summary>
+<summary>tryprotect - 0x64</summary>
 
 ```
-willprotectwork address
+tryprotect address
 tries to execute protect's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022413B4
 ```
 </details>
 <details>
@@ -3229,8 +3021,6 @@ address: 0x022413B4
 trysubstitute address
 tries to execute substitute's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022414F0
 ```
 </details>
 <details>
@@ -3240,8 +3030,6 @@ address: 0x022414F0
 trywhirlwind address
 tries to execute whirlwind's effect
 - address is where the script jumps to if the command fails
-
-address: 0x0224156C
 ```
 </details>
 <details>
@@ -3250,8 +3038,6 @@ address: 0x0224156C
 ```
 transform
 executes transform's effect
-
-address: 0x02241708
 ```
 </details>
 <details>
@@ -3261,8 +3047,6 @@ address: 0x02241708
 tryspikes address
 tries to execute spikes' effect
 - address is where the script jumps to if the command fails
-
-address: 0x022418FC
 ```
 </details>
 <details>
@@ -3273,8 +3057,6 @@ checkspikes battler, address
 checks if spikes is present on the battlefield for "battler".  jumps to "address" if there is not spikes present
 - battler is the battler to check for spikes
 - address is the address to jump to if spikes is not present
-
-address: 0x02241980
 ```
 </details>
 <details>
@@ -3284,8 +3066,6 @@ address: 0x02241980
 tryperishsong address
 tries to execute perish song's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02241A04
 ```
 </details>
 <details>
@@ -3295,20 +3075,16 @@ address: 0x02241A04
 orderbattlersbyspeed value
 recalculate the turn order of the pokemon?  "value" always seems to be 0x14 except for one case where it is 0x11
 - value i am not sure what it is
-
-address: 0x02241AB4
 ```
 </details>
 <details>
-<summary>exitloopatvalue - 0x6C (suggested name: jumpifvarisvalidbattler)</summary>
+<summary>jumpifvarisvalidbattler - 0x6C</summary>
 
 ```
 exitloopatvalue var, address
 jumps to "address" if "var" contains a valid battler index.  used to jump through all the battlers
 - var is the variable that is the loop index with the battler index
 - address is the location to jump to if "var" has a valid battler index
-
-address: 0x02241AEC
 ```
 </details>
 <details>
@@ -3318,8 +3094,6 @@ address: 0x02241AEC
 weatherdamagecalc battler
 calculates the damage that the weather does to "battler"
 - battler is the battler damaged by the weather
-
-address: 0x02241B30
 ```
 </details>
 <details>
@@ -3328,8 +3102,6 @@ address: 0x02241B30
 ```
 rolloutdamagecalc
 calculates the damage done by rollout
-
-address: 0x02241DF4
 ```
 </details>
 <details>
@@ -3338,8 +3110,6 @@ address: 0x02241DF4
 ```
 furycutterdamagecalc
 calculates the damage done by fury cutter
-
-address: 0x02241F10
 ```
 </details>
 <details>
@@ -3349,8 +3119,6 @@ address: 0x02241F10
 tryattract address
 tries to execute attract's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02241FA0
 ```
 </details>
 <details>
@@ -3360,8 +3128,6 @@ address: 0x02241FA0
 trysafeguard address
 tries to execute safeguard's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02242024
 ```
 </details>
 <details>
@@ -3371,8 +3137,6 @@ address: 0x02242024
 trypresent address
 tries to execute present's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022420B8
 ```
 </details>
 <details>
@@ -3381,8 +3145,6 @@ address: 0x022420B8
 ```
 magnitudedamagecalc
 calculates the damage done by magnitude
-
-address: 0x0224212C
 ```
 </details>
 <details>
@@ -3394,18 +3156,14 @@ tries to switch "battler" out, jumps to "address" if "battler" can't switch.  "n
 - battler is the battler to switch
 - num is always 1
 - address is the place to jump if the battler can't switch
-
-address: 0x022421D4
 ```
 </details>
 <details>
-<summary>dorapidspineffect - 0x75 (suggested name:  rapidspin)</summary>
+<summary>rapidspin - 0x75</summary>
 
 ```
-dorapidspineffect
+rapidspin
 do all of rapid spin's effects, like getting all of the hazards out of the way
-
-address: 0x02242238
 ```
 </details>
 <details>
@@ -3414,8 +3172,6 @@ address: 0x02242238
 ```
 changehprecoverybasedonweather
 changes the amount of hp recovered based on the weather for morning sun and moonlight
-
-address: 0x02242380
 ```
 </details>
 <details>
@@ -3424,18 +3180,14 @@ address: 0x02242380
 ```
 hiddenpowerdamagecalc
 calculates the damage done by hidden power.  also assigns the move type properly
-
-address: 0x02242424
 ```
 </details>
 <details>
-<summary>dopsychup - 0x78 (suggested name: psychup)</summary>
+<summary>psychup - 0x78</summary>
 
 ```
-dopsychup
+psychup
 copies the stat changes of BATTLER_DEFENDER
-
-address: 0x02242510
 ```
 </details>
 <details>
@@ -3445,8 +3197,6 @@ address: 0x02242510
 tryfuturesight address
 tries to execute future sight's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02242570
 ```
 </details>
 <details>
@@ -3459,8 +3209,6 @@ checks if "attacker" using "move" on "defender" will hit.  jumps to "address" if
 - defender is the hypothetical defender
 - move is the move to check
 - address is the location to jump if the move misses
-
-address: 0x0224265C
 ```
 </details>
 <details>
@@ -3470,8 +3218,6 @@ address: 0x0224265C
 tryteleport address
 tries to execute teleport's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022426DC
 ```
 </details>
 <details>
@@ -3480,18 +3226,14 @@ address: 0x022426DC
 ```
 beatupdamagecalc
 calculates the damage done by beat up for each hit
-
-address: 0x02242710
 ```
 </details>
 <details>
-<summary>dofollowme - 0x7D (suggested name:  followme)</summary>
+<summary>followme - 0x7D</summary>
 
 ```
-dofollowme
+followme
 executes follow me's effect
-
-address: 0x0224296C
 ```
 </details>
 <details>
@@ -3501,8 +3243,6 @@ address: 0x0224296C
 tryhelpinghand address
 tries to execute helping hand's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022429AC
 ```
 </details>
 <details>
@@ -3513,8 +3253,6 @@ trytrick address1, address2
 tries to execute trick's effect
 - address1 is where the script jumps to if the command fails
 - address2 is where the script jumps to if "BATTLER_DEFENDER" has the ability sticky hold
-
-address: 0x02242A50
 ```
 </details>
 <details>
@@ -3524,8 +3262,6 @@ address: 0x02242A50
 trywish address
 tries to execute wish's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02242B58
 ```
 </details>
 <details>
@@ -3535,39 +3271,31 @@ address: 0x02242B58
 tryassist address
 tries to execute assist's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02242B9C
 ```
 </details>
 <details>
-<summary>trymagiccoat - 0x82 (suggested name:  trysetmagiccoat)</summary>
+<summary>trysetmagiccoat - 0x82</summary>
 
 ```
-trymagiccoat address
+trysetmagiccoat address
 tries to activate magic coat's flag on the user
 - address is where the script jumps to if the command fails
-
-address: 0x02242C80
 ```
 </details>
 <details>
-<summary>trymagiccoat2 - 0x83 (suggested name: magiccoat)</summary>
+<summary>magiccoat - 0x83</summary>
 
 ```
-trymagiccoat2
+magiccoat
 executes magic coat's effect when it activates
-
-address: 0x02242CDC
 ```
 </details>
 <details>
-<summary>dorevenge - 0x84 (suggested name: revengedamagecalc)</summary>
+<summary>revengedamagecalc - 0x84</summary>
 
 ```
-dorevenge
+revengedamagecalc
 calculates the damage done by revenge
-
-address: 0x02242D90
 ```
 </details>
 <details>
@@ -3577,8 +3305,6 @@ address: 0x02242D90
 trybreakscreens address
 tries to break any screens present on the defender's field
 - address is where the script jumps to if the command fails
-
-address: 0x02242E00
 ```
 </details>
 <details>
@@ -3588,19 +3314,15 @@ address: 0x02242E00
 tryyawn address
 tries to set the yawn counter on the defender
 - address is where the script jumps to if the command fails
-
-address: 0x02242E74
 ```
 </details>
 <details>
-<summary>tryknockitemoff - 0x87 (suggested name:  tryknockoff)</summary>
+<summary>tryknockoff - 0x87</summary>
 
 ```
-tryknockitemoff address
+tryknockoff address
 tries to remove the item from the defender
 - address is where the script jumps to if the command fails
-
-address: 0x02242EB4
 ```
 </details>
 <details>
@@ -3609,8 +3331,6 @@ address: 0x02242EB4
 ```
 eruptiondamagecalc
 calculates the damage done by eruption
-
-address: 0x02242FD8
 ```
 </details>
 <details>
@@ -3620,8 +3340,6 @@ address: 0x02242FD8
 tryimprison address
 tries to do imprison's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02243030
 ```
 </details>
 <details>
@@ -3631,8 +3349,6 @@ address: 0x02243030
 trygrudge address
 tries to execute grudge's effect
 - address is where the script jumps to if the command fails
-
-address: 0x02243148
 ```
 </details>
 <details>
@@ -3642,8 +3358,6 @@ address: 0x02243148
 trysnatch address
 tries to execute snatch's effect
 - address is where the script jumps to if the command fails
-
-address: 0x022431F0
 ```
 </details>
 <details>
@@ -3652,8 +3366,6 @@ address: 0x022431F0
 ```
 lowkickdamagecalc
 calculates the damage done by low kick
-
-address: 0x0224324C
 ```
 </details>
 <details>
@@ -3662,8 +3374,6 @@ address: 0x0224324C
 ```
 weatherballdamagecalc
 calculates the damage done by weather ball.  additionally sets the type depending on the weather
-
-address: 0x022432AC
 ```
 </details>
 <details>
@@ -3673,8 +3383,6 @@ address: 0x022432AC
 trypursuit address
 tries to execute pursuit's effect
 - address is where the script jumps to if the command fails
-
-address: 0x0224336C
 ```
 </details>
 <details>
@@ -3683,8 +3391,6 @@ address: 0x0224336C
 ```
 typecheck
 appears to manually adjust for type effectiveness.  used in pursuit's script
-
-address: 0x02243510
 ```
 </details>
 <details>
@@ -3698,8 +3404,6 @@ only used for checking protect and setting it to 0 when subscript 81 is called a
 - flag is the flag value to check.  enumerations below
 - value is the value to check the flag for
 - address is where to jump to if the value in flag is equal to value
-
-address: 0x02243558
 
 possible flag values:
 #define OTF_STRUGGLE 0
@@ -3721,8 +3425,6 @@ only used to set protect to 0 and set roost to 1 when it is used
 - battler is the battler that has the oneturnflag to set
 - flag is the flag value to set
 - value is the value to set the flag to
-
-address: 0x0224365C
 ```
 </details>
 <details>
@@ -3731,8 +3433,6 @@ address: 0x0224365C
 ```
 gyroballdamagecalc
 calculates the damage done by gyro ball
-
-address: 0x02243754
 ```
 </details>
 <details>
@@ -3742,8 +3442,6 @@ address: 0x02243754
 metalburstdamagecalc address
 calculates the damage done by metal burst.  jumps to "address" if the move would fail due to not being hit last turn
 - address is the address to jump to if the move fails
-
-address: 0x02243798
 ```
 </details>
 <details>
@@ -3752,8 +3450,6 @@ address: 0x02243798
 ```
 paybackdamagecalc
 calculates the damage done by payback
-
-address: 0x0224388C
 ```
 </details>
 <details>
@@ -3762,8 +3458,6 @@ address: 0x0224388C
 ```
 trumpcarddamagecalc
 calculates the damage done by trump card
-
-address: 0x022438D4
 ```
 </details>
 <details>
@@ -3772,8 +3466,6 @@ address: 0x022438D4
 ```
 wringoutdamagecalc
 calculates the damage done by wring out
-
-address: 0x02243918
 ```
 </details>
 <details>
@@ -3783,8 +3475,6 @@ address: 0x02243918
 trymefirst address
 tries to execute me first's effect
 - address is the place to jump to if me first fails
-
-address: 0x02243950
 ```
 </details>
 <details>
@@ -3794,8 +3484,6 @@ address: 0x02243950
 trycopycat address
 tries to execute copycat's effect
 - address is the place to jump to if copycat fails
-
-address: 0x02243A0C
 ```
 </details>
 <details>
@@ -3804,8 +3492,6 @@ address: 0x02243A0C
 ```
 punishmentdamagecalc
 damage calculator for punishment
-
-address: 0x02243A68
 ```
 </details>
 <details>
@@ -3815,15 +3501,13 @@ address: 0x02243A68
 trysuckerpunch
 tries to execute sucker punch's effect
 - address is the place to jump to if sucker punch fails
-
-address: 0x02243AC0
 ```
 </details>
 <details>
-<summary>checkbattlercondition - 0x9B (suggested name:  checksidecondition)</summary>
+<summary>checksidecondition - 0x9B</summary>
 
 ```
-checkbattlercondition battler, mode, status, address
+checksidecondition battler, mode, status, address
 checks side belonging to "battler" for "condition" and jumps to "address" depending on "mode"
 - battler is the battler whose side to check
 - mode determines how the condition is checked and "address" is jumped to.  if 0, "address" is jumped to when "condition"'s counter is 0.  if 1, "address" is jumped to when "condition"'s counter is nonzero.  if 2, "address" is never jumped to, and the "condition" is cleared
@@ -3837,8 +3521,6 @@ possible status values:
 #define SIDE_STATUS_SAFEGUARD 3
 #define SIDE_STATUS_SPIKES 4
 #define SIDE_STATUS_TOXIC_SPIKES 5
-
-address: 0x02243B3C
 ```
 </details>
 <details>
@@ -3848,8 +3530,6 @@ address: 0x02243B3C
 tryfeint address
 if feint won't work, jumps to "address".  doesn't actually do the effect
 - address is where the script jumps in case of failure
-
-address: 0x02243D20
 ```
 </details>
 <details>
@@ -3859,8 +3539,6 @@ address: 0x02243D20
 trypsychoshift address
 if psycho shift won't work, jumps to "address".  doesn't actually do the effect
 - address is where the script jumps in case of failure
-
-address: 0x02243D50
 ```
 </details>
 <details>
@@ -3870,8 +3548,6 @@ address: 0x02243D50
 trylastresort address
 if last resort won't work, jumps to "address".  doesn't actually do the effect
 - address is where the script jumps in case of failure
-
-address: 0x02243D9C
 ```
 </details>
 <details>
@@ -3881,18 +3557,14 @@ address: 0x02243D9C
 trytoxicspikes address
 tries to execute toxic spikes' effect.  if it fails, jumps to "address"
 - address is where the script jumps if the command fails
-
-address: 0x02243DE8
 ```
 </details>
 <details>
-<summary>checktoxicspikes - 0xA0 (the command is completely wrong in the dumper)</summary>
+<summary>checktoxicspikes - 0xA0</summary>
 
 ```
 checktoxicspikes battler, address
 checks if toxic spikes is present on "battler"'s field, jumping to "address" if it is not present
-
-address: 0x02243E6C
 ```
 </details>
 <details>
@@ -3902,41 +3574,33 @@ address: 0x02243E6C
 moldbreakerabilitycheck checker, battler, ability, destination
 jump to "destination" if "battler" has or doesn't have "ability" based on "checker"--if "checker" is 0, jumps if the "battler" has the "ability", otherwise jump if doesn't have "ability"
 like "abilitycheck"
-
-address: 0x02243F18
 ```
 </details>
 <details>
-<summary>checkbattlersequal - 0xA2 (suggested name:  checkonsameteam)</summary>
+<summary>checkonsameteam - 0xA2</summary>
 
 ```
-checkbattlersequal battler1, battler2, address
+checkonsameteam battler1, battler2, address
 jump to "address" if "battler1" and "battler2" are on the same team
 - battler1 is a battler to check for
 - battler2 is another battler to check for
 - address is the location to jump to if the battlers are on the same team
-
-address: 0x02244040
 ```
 </details>
 <details>
-<summary>trypickup - 0xA3 (suggested name:  pickup)</summary>
+<summary>pickup - 0xA3</summary>
 
 ```
-trypickup
+pickup
 execute pickup's effect (including all the random stuff)
-
-address: 0x022440A0
 ```
 </details>
 <details>
-<summary>dotrickroom - 0xA4 (suggested name:  trickroom)</summary>
+<summary>trickroom - 0xA4</summary>
 
 ```
-dotrickroom
+trickroom
 execute trick room's effect
-
-address: 0x02244224
 ```
 </details>
 <details>
@@ -3947,8 +3611,6 @@ checkmovefinished battler, address
 jump to "address" if the "battler" is finished with its move
 - battler is the battler to check
 - address is the destination to jump if "battler" is finished with its move
-
-address: 0x0224424C
 ```
 </details>
 <details>
@@ -3962,8 +3624,6 @@ conditional flow command that is based on item effect
 - battler is the battler to check against
 - effect is the held item effect to compare to
 - address is the address to jump to
-
-address: 0x0224428C
 ```
 </details>
 <details>
@@ -3974,8 +3634,6 @@ getitemeffect battler, var
 grabs the item held effect from "battler" and puts it in "var"
 - battler is the battler to grab the item held effect from
 - var is the var to store the item held effect in
-
-address: 0x022442F8
 ```
 </details>
 <details>
@@ -3986,8 +3644,6 @@ getitempower battler, variable
 grabs the item power field from the item data narc and puts it in variable
 - battler is the battler that has the item to grab the item power from
 - variable is the variable to store the item power in
-
-address: 0x02244344
 ```
 </details>
 <details>
@@ -3997,28 +3653,22 @@ address: 0x02244344
 trycamouflage address
 tries to do camouflage's effect and jumps to "address" if it fails
 - address is the location to jump to if the command fails
-
-address: 0x02244390
 ```
 </details>
 <details>
-<summary>donaturepower - 0xAA (suggested name:  naturepower)</summary>
+<summary>naturepower - 0xAA</summary>
 
 ```
-donaturepower
+naturepower
 reassigns the move to be the one that nature power impersonates
-
-address: 0x02244428
 ```
 </details>
 <details>
-<summary>dosecretpower - 0xAB</summary>
+<summary>secretpower - 0xAB</summary>
 
 ```
-dosecretpower
+secretpower
 reassigns the move effect to be the one that secret power impersonates
-
-address: 0x02244458
 ```
 </details>
 <details>
@@ -4028,8 +3678,6 @@ address: 0x02244458
 trynaturalgift address
 reassigns everything to the natural gift entries in the item data narc.  jumps to "address" if the command fails
 - address is the location to jump to if the command fails
-
-address: 0x02244488
 ```
 </details>
 <details>
@@ -4040,8 +3688,6 @@ trypluck address1, address2
 tries to do pluck's move effect.  jumps to "address1" if the target has sticky hold, "address2" if the move fails otherwise
 - address1 is the location to jump to if the target has sticky hold
 - address2 is the location to jump to if the command fails
-
-address: 0x022444D0
 ```
 </details>
 <details>
@@ -4051,8 +3697,6 @@ address: 0x022444D0
 tryfling address
 tries to do fling's move effect.  jumps to "address" if the command fails
 - address is the location to jump to if the command fails
-
-address: 0x0224454C
 ```
 </details>
 <details>
@@ -4062,8 +3706,6 @@ address: 0x0224454C
 yesnobox type
 summons a yes/no selection menu based on "type".  only "type"'s used are 0x3 and 0x4, only time the command is used is for switching in a new mon when one faints
 - "type" is the type of selection menu brought up
-
-address: 0x0224457C
 ```
 </details>
 <details>
@@ -4074,8 +3716,6 @@ yesnowait address1, address2
 waits for the yes/no selection menu to have a selection made
 - address1 is the location to jump if the player selects yes
 - address2 is the location to jump if the player selects no or presses b
-
-address: 0x022445AC
 ```
 </details>
 <details>
@@ -4084,8 +3724,6 @@ address: 0x022445AC
 ```
 monlist
 shows the pokemon party selection screen.  seems to be similar to "showmonlist"
-
-address: 0x0224460C
 ```
 </details>
 <details>
@@ -4095,8 +3733,6 @@ address: 0x0224460C
 monlistwait address
 waits for the selection from "monlist".  jumps to "address" if the player cancels
 - address is the location to jump to if the player cancels
-
-address: 0x0224463C
 ```
 </details>
 <details>
@@ -4105,8 +3741,6 @@ address: 0x0224463C
 ```
 setbattleresult
 sets the battle result if in a wireless battle
-
-address: 0x02244688
 ```
 </details>
 <details>
@@ -4117,8 +3751,6 @@ checkstealthrock battler, address
 checks for stealth rock set up on "battler"'s side, jumping to "address" if not present/the "battler" has fainted.  also sets the damage done to the proper value
 - battler is the battler to check for stealth rock
 - address is the location to jump to if stealth rock doesn't do damage
-
-address: 0x022446AC
 ```
 </details>
 <details>
@@ -4128,8 +3760,6 @@ address: 0x022446AC
 checkeffectactivation address
 checks to see if the current move's effect will activate.  jumps to "address" if the effect does not activate
 - address is the location to jump to if the effect does not activate
-
-address: 0x022447B8
 ```
 </details>
 <details>
@@ -4139,8 +3769,6 @@ address: 0x022447B8
 checkchatteractivation address
 checks to see if chatter's effect will activate.  jumps to "address" if the effect does not activate
 - address is the location to jump to if the effect does not activate
-
-address: 0x02244840
 ```
 </details>
 <details>
@@ -4150,8 +3778,6 @@ address: 0x02244840
 getmoveparameter field
 grabs parameter "field" from the move data structure and stores in VAR_09
 - "field" is the data to grab from the move, enumerations below
-
-address: 0x022448EC
 
 getmoveparameter fields:
 
@@ -4178,8 +3804,6 @@ does a little transform animation thing to "battler" based on "num".  "time" is 
 - battler is the battler to mosaic
 - mosaicness is the desired intensity in a sense - 8 is how far it normally goes, where 0 reverts the changes
 - time is always 1
-
-address: 0x02244924
 ```
 </details>
 <details>
@@ -4188,8 +3812,6 @@ address: 0x02244924
 ```
 changeform battler
 recalculates the stats for "battler" when it changes form(e)
-
-address: 0x02244964
 ```
 </details>
 <details>
@@ -4198,8 +3820,6 @@ address: 0x02244964
 ```
 changebackground
 used once in subscript 0.  seems to be for assigning the current battle background to what it should be
-
-address: 0x02244990
 ```
 </details>
 <details>
@@ -4209,8 +3829,6 @@ address: 0x02244990
 recoverstatus battler
 recovers any status that "battler" is afflicted with
 - battler is the battler inflicted with status to heal
-
-address: 0x022449A8
 ```
 </details>
 <details>
@@ -4221,52 +3839,42 @@ tryescape battler, address
 tries to escape with "battler", jumping to "address" if the escape is succsesful
 - battler is the battler to use for speed calculation
 - address is the location to jump to if the escape is successful
-
-address: 0x022449E8
 ```
 </details>
 <details>
-<summary>initstartballguage - 0xBD (suggested name: initstartballgauge)</summary>
+<summary>initstartballgauge - 0xBD</summary>
 
 ```
-initstartballguage battler
+initstartballgauge battler
 slides in the ball gauge of "battler"
 - battler is the battler whose ball gauge to show
-
-address: 0x02244A2C
 ```
 </details>
 <details>
-<summary>deletestartballguage - 0xBE (suggested name: deletestartballgauge)</summary>
+<summary>deletestartballgauge - 0xBE</summary>
 
 ```
-deletestartballguage battler
+deletestartballgauge battler
 slides out the ball gauge of "battler"
 - battler is the battler whose ball gauge to slide off
-
-address: 0x02244A58
 ```
 </details>
 <details>
-<summary>initballguage - 0xBF (suggested name: initballguage)</summary>
+<summary>initballgauge - 0xBF</summary>
 
 ```
-initballguage battler
+initballgauge battler
 name is speculative, but also appears to initialize the ball gauge
 - battler is the battler whose ball gauge to initialize
-
-address: 0x02244A84
 ```
 </details>
 <details>
-<summary>deleteballguage - 0xC0 (suggested name: deleteballgauge)</summary>
+<summary>deleteballgauge - 0xC0</summary>
 
 ```
-deleteballguage battler
+deleteballgauge battler
 name is speculative, but also appears to delete the ball gauge
 - battler is the battler whose ball gauge to delete
-
-address: 0x02244AB0
 ```
 </details>
 <details>
@@ -4275,8 +3883,6 @@ address: 0x02244AB0
 ```
 loadballgfx
 loads the ball gfx
-
-address: 0x02244ADC
 ```
 </details>
 <details>
@@ -4285,8 +3891,6 @@ address: 0x02244ADC
 ```
 deleteballgfx
 unloads the ball gfx
-
-address: 0x02244AF4
 ```
 </details>
 <details>
@@ -4298,8 +3902,6 @@ i believe this increments game stat "id" of "battler".  somehow incorporates "nu
 - battler is the battler that has the player with game stats to increment
 - num is something, normally 1 or 0
 - id is the stat id to increment
-
-address: 0x02244B0C
 ```
 </details>
 <details>
@@ -4309,19 +3911,15 @@ address: 0x02244B0C
 cmd_C4 battler
 not sure what this command does.  seems to prepare "battler"'s sprite to change?
 - battler is the sprite to prep to change
-
-address: 0x02244B4C
 ```
 </details>
 <details>
-<summary>checkifcurrentmovehits - 0xC5 (suggested name: abilityeffectcheckonhit)</summary>
+<summary>abilityeffectcheckonhit - 0xC5</summary>
 
 ```
-checkifcurrentmovehits address
+abilityeffectcheckonhit address
 jump to "address" if the current move does not activate the target's ability
 - address is the location to jump to if the current move does not activate the target's ability
-
-address: 0x02244B78
 ```
 </details>
 <details>
@@ -4330,8 +3928,6 @@ address: 0x02244B78
 ```
 cmd_C6 battler
 has something to do with sprites
-
-address: 0x02244BAC
 ```
 </details>
 <details>
@@ -4340,8 +3936,6 @@ address: 0x02244BAC
 ```
 cmd_C7 battler
 has something to do with sprites.  reverts "cmd_C6"
-
-address: 0x02244C3C
 ```
 </details>
 <details>
@@ -4352,8 +3946,6 @@ checkwipeout battler, address
 checks if "battler"'s team has wiped out by adding the party's hp together, jumping to address if nobody is alive
 - battler is the battler whose team to check if anyone is alive
 - address is the location to jump to if a wipeout should occur
-
-address: 0x02244CCC
 ```
 </details>
 <details>
@@ -4363,8 +3955,6 @@ address: 0x02244CCC
 tryacupressure address
 queues up acupressure's effect, jumps to "address" if it fails
 - address is the location to jump to if the command fails
-
-address: 0x02244E78
 ```
 </details>
 <details>
@@ -4374,8 +3964,6 @@ address: 0x02244E78
 removeitem battler
 removes "battler"'s item, queuing it as an item for recycle
 - battler is the battler whose item to remove
-
-address: 0x02244EF8
 ```
 </details>
 <details>
@@ -4385,8 +3973,6 @@ address: 0x02244EF8
 tryrecycle battler
 restores "battler"'s item to the one last recyclable
 - battler is the battler whose recyclable item to restore
-
-address: 0x02244F44
 ```
 </details>
 <details>
@@ -4396,8 +3982,6 @@ address: 0x02244F44
 itemeffectcheckonhit address
 jumps to "address" if the current item on the target does not activate
 - address is the location to jump to if the current item on the target does not activate
-
-address: 0x02244F88
 ```
 </details>
 <details>
@@ -4406,8 +3990,6 @@ address: 0x02244F88
 ```
 battleresultmessage
 displays the result message of a wireless battle
-
-address: 0x02244FBC
 ```
 </details>
 <details>
@@ -4416,8 +3998,6 @@ address: 0x02244FBC
 ```
 runawaymessage
 displays the run away message of a wireless battle
-
-address: 0x02244FD4
 ```
 </details>
 <details>
@@ -4426,21 +4006,17 @@ address: 0x02244FD4
 ```
 giveupmessage
 displays the give up message of a wireless battle
-
-address: 0x02244FF0
 ```
 </details>
 <details>
-<summary>cmd_D0_checkhpsomething - 0xD0 (suggested name: checkshouldleavewith1hp)</summary>
+<summary>checkshouldleavewith1hp - 0xD0</summary>
 
 ```
-cmd_D0_checkhpsomething battler
+checkshouldleavewith1hp battler
 check if the current move should leave the battler with 1 hp instead of KO'ing it
 - battler is the battler whose hp to check
 
 this has been expanded to check for sturdy properly in hg-engine
-
-address: 0x02245008
 ```
 </details>
 <details>
@@ -4453,20 +4029,16 @@ tries to heal "battler" on switch out, jumping to "address" if it fails
 - address is the location to jump to if the command fails
 
 this has been expanded to include regenerator in hg-engine
-
-address: 0x022450B0
 ```
 </details>
 <details>
-<summary>checknostatus - 0xD2 (suggested name: checksubstitute)</summary>
+<summary>checksubstitute - 0xD2</summary>
 
 ```
-checknostatus battler, address
+checksubstitute battler, address
 checks if "battler" has substitute up, and jumps to "address" if it does
 - battler is the battler to check for substitute
 - address is the location to jump to if the substitute is up
-
-address: 0x0224514C
 ```
 </details>
 <details>
@@ -4476,8 +4048,6 @@ address: 0x0224514C
 checkcloudnine address
 checks to see if cloud nine/any ability that nullifies weather is present and jumps to "address" if it is present
 - address is the location to jump to if weather should be nullified
-
-address: 0x022451A8
 ```
 </details>
 <details>
@@ -4487,30 +4057,24 @@ address: 0x022451A8
 cmd_D4 battler
 assigns BATTLER_DEFENDER to be the same as "battler"
 - battler is the battler to be designated as BATTLER_DEFENDER
-
-address: 0x022451F8
 ```
 </details>
 <details>
-<summary>checkwhenitemmakesmovehit - 0xD5 (suggested name: checkuturnitemeffect)</summary>
+<summary>checkuturnitemeffect - 0xD5</summary>
 
 ```
-checkwhenitemmakesmovehit address
+checkuturnitemeffect address
 jump to "address" if u-turn doesn't make an item activate
 - address is the location to jump to if u-turn doesn't make an item activate
-
-address: 0x02245228
 ```
 </details>
 <details>
-<summary>cmd_D6 - 0xD6 (suggested name: swaptosubstitutesprite)</summary>
+<summary>swaptosubstitutesprite - 0xD6</summary>
 
 ```
-cmd_D6 battler
+swaptosubstitutesprite battler
 swaps "battler"'s sprite with the substitute doll's sprite
 - battler is the battler whose sprite to swap with the substitute doll
-
-address: 0x0224525C
 ```
 </details>
 <details>
@@ -4520,8 +4084,6 @@ address: 0x0224525C
 playmovesoundeffect battler
 plays the move's damaging sound effect with pan based on "battler"
 - battler is the basis of the sound pan
-
-address: 0x02245288
 ```
 </details>
 <details>
@@ -4531,8 +4093,6 @@ address: 0x02245288
 playsong battler, id
 plays the song "id" with pan based on "battler"
 - battler is the basis of the sound pan
-
-address: 0x022452B4
 ```
 </details>
 <details>
@@ -4542,106 +4102,39 @@ address: 0x022452B4
 checkifsafariencounterdone address
 checks to see if the safari encounter currently at play should end based on how many boxes are filled
 - address is the location to jump to if the safari encounter is done
-
-address: 0x022452EC
 ```
 </details>
 <details>
-<summary>waitwithoutbuttonpress - 0xDA</summary>
-
-```
-waitwithoutbuttonpress time
-waits for "time" frames without waiting for a button press at all
-- time is the amount of frames to wait for
-
-address: 0x02245324
-```
-</details>
-<details>
-<summary>checkmovetypematches - 0xDB (suggested name: checkifcurrentmoveistype)</summary>
-
-```
-checkmovetypematches type, address
-jumps to "address" if the current move is "type"
-- type is the type to check for
-- address is the location to jump to if the current move's type matches
-
-address: 0x02245390
-```
-</details>
-<details>
-<summary>getdatafrompersonalnarc - 0xDC</summary>
-
-```
-getdatafrompersonalnarc monnum, formnum, num
-grabs data from the personal narc corresponding to "monnum" and "formnum", where "formnum" is a variable.  "num" is the personal narc field id.  stores result in VAR_09
-- monnum is the base species
-- formnum is a variable containing the form number
-- num is the personal narc id to grab
-
-address: 0x022453D0
-```
-</details>
-<details>
-<summary>refreshmondata - 0xDD</summary>
-
-```
-refreshmondata battler
-refreshes the mon data "battler", recalculating the stats.  used in forme changes, specifically shaymin and giratina
-- battler is the battler whose stats to recalculate
-
-address: 0x02245418
-```
-</details>
-<details>
-<summary>cmd_DE - 0xDE</summary>
-
-```
-cmd_DE num1, num2
-not sure what this command does.  only used to end battles in subscript 5
-
-address: 0x02245450
-```
-</details>
-<details>
-<summary>cmd_DF - 0xDF</summary>
-
-```
-cmd_DF
-not sure what this command does.  only used to end battles in subscript 5, potentially a sort of blackout screen command
-
-address: 0x022454A0
-```
-</details>
-<details>
-<summary>endscript - 0xE0</summary>
+<summary>endscript - 0xDA</summary>
 
 ```
 endscript
 ends the script and hands exection back to the overall battle engine if nothing else is queued
-
-address: 0x022454CC
 ```
 </details>
+<details>
+<summary>cmd_DB - 0xDB</summary>
 
+```
+cmd_DB battler
+PBR-only command.  unsure what this command does.  the one parameter it has appears to be a battler.
+```
+</details>
+<details>
+<summary>cmd_DC - 0xDC</summary>
+
+```
+cmd_DC ?
+PBR-only command.  this command is completely unused.  no idea what this command does
+```
+</details>
+<details>
+<summary>cmd_DD - 0xDD</summary>
+
+```
+cmd_DD a0, a1, a2
+PBR-only command.  unsure what this command does.
+```
+</details>
 <br>
-
-new script commands:
-<details>
-<summary>reduceweight - 0xE1</summary>
-
-```
-reduceweight delta
-reduces the attacker's weight by "delta".  "delta" can be negative to increase the opponent's weight
-- delta is the amount to reduce the user's weight by
-```
-</details>
-<details>
-<summary>heavyslamdamagecalc - 0xE2</summary>
-
-```
-heavyslamdamagecalc
-calculates the base power for the move heavy slam
-```
-</details>
 </details>
