@@ -609,11 +609,11 @@ Now let's look at Curse as a Ghost type (``armips/sub_seq_rev/097.s``):
 ```
 a001_097:
     if IF_MASK, VAR_10, 0x10000, _00D0
-    checknostatus BATTLER_DEFENDER, _00D0
+    checksubstitute BATTLER_DEFENDER, _00D0
     ifmonstat IF_MASK, BATTLER_DEFENDER, MON_DATA_STATUS_2, 0x10000000, _00D0
     gotosubscript 76
-    changevartomonvalue VAR_OP_SETMASK, BATTLER_DEFENDER, MON_DATA_STATUS_2, 0x10000000
-    changevartomonvalue2 VAR_OP_GET_RESULT, BATTLER_ATTACKER, MON_DATA_MAX_HP, VAR_HP_TEMP
+    changemondatabyvalue VAR_OP_SETMASK, BATTLER_DEFENDER, MON_DATA_STATUS_2, 0x10000000
+    changemondatabyvar VAR_OP_GET_RESULT, BATTLER_ATTACKER, MON_DATA_MAX_HP, VAR_HP_TEMP
     changevar VAR_OP_MUL, VAR_HP_TEMP, -1
     damagediv VAR_HP_TEMP, 2
     changevar VAR_OP_SETMASK, VAR_06, 0x40
@@ -629,16 +629,14 @@ _00D0:
 ```
 A few new script commands here:
 ```
-changevartomonvalue operator, battler, field, value
-a more accurate name would be "changemondatabyvalue," will work on fixing this.
+changemondatabyvalue operator, battler, field, value
 changes mon data "field" by "value" as specified by "operator"
 - operator is the same as the "changevar" operators
 - battler is the battler to grab the data from
 - field is the data to grab/set from the battler
 - value is the argument for the operator
 
-changevartomonvalue2 operator, battler, field, var
-a more accurate name would be "changemondatabyvar," will work on fixing this.
+changemondatabyvar operator, battler, field, var
 changes mon data "field" by "var"'s value as specified by "operator"
 - operator is the same as the "changevar" operators.  if looking to set the var to the mon data field, use VAR_OP_GET_RESULT
 - battler is the battler to grab the data from
@@ -650,12 +648,12 @@ sets damage to be "var" / "value"
 - var is the numerator in the division
 - value is the denominator in the division
 ```
-If ``VAR_10`` has ``0x10000`` set, the script sets the move failed bit in ``VAR_10`` and ends the script.  Similar for the ``checknostatus`` command, where if the ``BATTLER_DEFENDER`` has some status then the move fails and the script ends.  Finally, if the curse bit is set in the Pokémon's ``MON_DATA_STATUS_2`` field, then the move fails as well.  The move then calls ``sub_seq_rev`` script 76 (``battle_scripts/sub_seq_rev/076.s``):
+If ``VAR_10`` has ``0x10000`` set, the script sets the move failed bit in ``VAR_10`` and ends the script.  Similar for the ``checksubstitute`` command, where if the ``BATTLER_DEFENDER`` has a Substitute, the move fails and the script ends.  Finally, if the curse bit is set in the Pokémon's ``MON_DATA_STATUS_2`` field, then the move fails as well.  The move then calls ``sub_seq_rev`` script 76 (``battle_scripts/sub_seq_rev/076.s``):
 ```
 a001_076:
     printattackmessage
     waitmessage
-    seteffectprimary BATTLER_ATTACKER
+    playanimation BATTLER_ATTACKER
     waitmessage
     endscript
 ```
@@ -664,8 +662,7 @@ Two new very simple commands from this one:
 printattackmessage
 prints the current attack message from a027 file 003 (data/text/003.txt).
 
-seteffectprimary battler
-a more accurate name would be "playanimation," will work on fixing this.
+playanimation battler
 plays the current attack's animation based on "battler"
 - battler is the primary battler to base the animation on
 ```
@@ -676,8 +673,8 @@ So at ``gotosubscript 76`` from the Curse subscript above, the attack name is pr
 a001_097:
 ...
     gotosubscript 76
-    changevartomonvalue VAR_OP_SETMASK, BATTLER_DEFENDER, MON_DATA_STATUS_2, 0x10000000
-    changevartomonvalue2 VAR_OP_GET_RESULT, BATTLER_ATTACKER, MON_DATA_MAX_HP, VAR_HP_TEMP
+    changemondatabyvalue VAR_OP_SETMASK, BATTLER_DEFENDER, MON_DATA_STATUS_2, 0x10000000
+    changemondatabyvar VAR_OP_GET_RESULT, BATTLER_ATTACKER, MON_DATA_MAX_HP, VAR_HP_TEMP
     changevar VAR_OP_MUL, VAR_HP_TEMP, -1
     damagediv VAR_HP_TEMP, 2
     changevar VAR_OP_SETMASK, VAR_06, 0x40
@@ -691,7 +688,7 @@ _00D0:
     changevar VAR_OP_SETMASK, VAR_10, 0x40
     endscript
 ```
-The Curse bit is then set (you can think of this as the ``BATTLER_DEFENDER`` is inflicted with Curse by the ``changevartomonvalue`` command there), and the ``BATTLER_ATTACKER``'s max HP is placed into ``VAR_HP_TEMP``.  ``VAR_HP_TEMP`` is made to be negative (by multiplying by -1), and the damage to be dealt is set to ``VAR_HP_TEMP / 2``--half of the max HP.  The bit in ``VAR_06`` is set to signal to subscript 2 that is coming up that the move sound effect should not be played, that the HP should just be manipulated (as we will see in a moment).  Finally, the ``VAR_BATTLER_SOMETHING`` is set to be ``VAR_ATTACKER``--the temporary work battler is set to be the attacker so that subscript 2, which is written to be generic, will know what to do.  We go to subscript 2 (``battle_scripts/sub_seq_rev/002.s``):
+The Curse bit is then set (you can think of this as the ``BATTLER_DEFENDER`` is inflicted with Curse by the ``changemondatabyvalue`` command there), and the ``BATTLER_ATTACKER``'s max HP is placed into ``VAR_HP_TEMP``.  ``VAR_HP_TEMP`` is made to be negative (by multiplying by -1), and the damage to be dealt is set to ``VAR_HP_TEMP / 2``--half of the max HP.  The bit in ``VAR_06`` is set to signal to subscript 2 that is coming up that the move sound effect should not be played, that the HP should just be manipulated (as we will see in a moment).  Finally, the ``VAR_BATTLER_SOMETHING`` is set to be ``VAR_ATTACKER``--the temporary work battler is set to be the attacker so that subscript 2, which is written to be generic, will know what to do.  We go to subscript 2 (``battle_scripts/sub_seq_rev/002.s``):
 ```
 a001_002:
     if IF_MASK, VAR_06, 0x40, _0044
@@ -775,7 +772,7 @@ Meaning that the first ``{STRVAR_1 1, 0, 0}`` will be replaced with the nickname
 In adding a new move that doesn't have an effect that already exists, we need to add a new ``be_seq_rev`` script.  In this repo, it's simply a matter of creating a new `.s` file in the folder.  As an example, I will be looking to implement Simple Beam--an effect that isn't currently done in the repo--as move effect 292 that will queue up subscript 330 to do its effect.  
 
 ## Adding Simple Beam's Effect
-Simple Beam sets the defender's ability to Simple unless if the ability it would overwrite is any of Truant, Multitype, Stance Change, Schooling, Comatose, Shields Down, Disguise, RKS System, Battle Bond, Power Construct, Ice Face, Gulp Missile, or As One.  All of these checks can be done directly from the battle scripts themselves using ``ifmonstat`` and ``changevartomonvalue``.
+Simple Beam sets the defender's ability to Simple unless if the ability it would overwrite is any of Truant, Multitype, Stance Change, Schooling, Comatose, Shields Down, Disguise, RKS System, Battle Bond, Power Construct, Ice Face, Gulp Missile, or As One.  All of these checks can be done directly from the battle scripts themselves using ``ifmonstat`` and ``changemondatabyvalue``.
 
 To start out, we can finally discuss the headers of each script file, which you'd see if you opened any of the files directly from the repo.  These will largely be the same for each scripts, with exceptions depending on if more constants are needed:
 ```
@@ -849,16 +846,16 @@ Now we look to make the Simple Beam subscript, adding a ``sub_seq_rev`` script t
 
 simpleBeamSubScript: // a001_330
 ```
-Now to build the script.  We need to change the defender's ability to Simple.  We've covered a command to do so, ``changevartomonvalue`` (which should be ``changemondatabyvalue``):
+Now to build the script.  We need to change the defender's ability to Simple.  We've covered a command to do so, ``changemondatabyvalue`` (which should be ``changemondatabyvalue``):
 ```
 simpleBeamSubScript: // a001_330
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
     endscript
 ```
 But now the animation just plays and the move ends with no indication of what happened.  From there, we need to print a message, for which we need to add a new message as well:
 ```
 simpleBeamSubScript: // a001_330
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
     printmessage 1348, TAG_NICK_ABILITY, BATTLER_DEFENDER, BATTLER_DEFENDER, "NaN", "NaN", "NaN", "NaN"
     endscript
 ```
@@ -894,7 +891,7 @@ Combining it all together:
 simpleBeamSubScript: // a001_330
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_TRUANT, moveFails // move fails if the defender has truant
 
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
     printmessage 1348, TAG_NICK_ABILITY, BATTLER_DEFENDER, BATTLER_DEFENDER, "NaN", "NaN", "NaN", "NaN"
     endscript
 
@@ -919,7 +916,7 @@ simpleBeamSubScript: // a001_330
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_GULP_MISSILE, moveFails     // move fails if the defender has gulp missile
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_AS_ONE, moveFails           // move fails if the defender has as one
 
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
     printmessage 1348, TAG_NICK_ABILITY, BATTLER_DEFENDER, BATTLER_DEFENDER, "NaN", "NaN", "NaN", "NaN"
     endscript
 
@@ -979,7 +976,7 @@ simpleBeamSubScript: // a001_330
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_ICE_FACE, moveFails         // move fails if the defender has ice face
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_GULP_MISSILE, moveFails     // move fails if the defender has gulp missile
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_AS_ONE, moveFails           // move fails if the defender has as one
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_ABILITY, ABILITY_SIMPLE // set the defender's ability to simple
     printmessage 1348, TAG_NICK_ABILITY, BATTLER_DEFENDER, BATTLER_DEFENDER, "NaN", "NaN", "NaN", "NaN"
     endscript
 moveFails:
@@ -1754,15 +1751,15 @@ chooses a random number between "start" and "start"+"range" inclusive, storing i
 The goal is to set the attacker's typing to a random type that isn't the one it already has.  We make a new ``be_seq_rev`` that queues up a new ``sub_seq_rev`` script applying to the attacker (with ``ADD_STATUS_ATTACKER``) to set the player's type to something in and of itself.  We skip the ``be_seq_rev`` script and move to the ``sub_seq_rev``, as this ``be_seq_rev`` is similar to the rest of them.
 ```
 setType:
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
     endscript
 ```
 This script sets the Pokémon's type to be monotype water.  There is no indication that it happens--it just happens, and the animation of the move plays.  We add a message to print as well as a jump to subscript 76 so that the animation and all plays in order:
 ```
 setType:
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
     gotosubscript 76
     printmessage 178, TAG_NICK_TYPE, BATTLER_ATTACKER, BATTLER_WORK, "NaN", "NaN", "NaN", "NaN" // {STRVAR_1 1, 0, 0} transformed\ninto the {STRVAR_1 15, 1, 0} type!
     waitmessage
@@ -1774,8 +1771,8 @@ We can directly change the type to Water this way and even use the Conversion ba
 Changing the script to buffer the Water type properly:
 ```
 setType:
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
     changevar VAR_OP_SET, VAR_22, TYPE_WATER
     gotosubscript 76
     printmessage 178, TAG_NICK_TYPE, BATTLER_ATTACKER, BATTLER_WORK, "NaN", "NaN", "NaN", "NaN" // {STRVAR_1 1, 0, 0} transformed\ninto the {STRVAR_1 15, 1, 0} type!
@@ -1790,8 +1787,8 @@ setType:
     ifmonstat IF_EQUAL, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER, moveFails
 
 moveWorks:
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
-    changevartomonvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, TYPE_WATER
+    changemondatabyvalue VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, TYPE_WATER
     changevar VAR_OP_SET, VAR_22, TYPE_WATER
     gotosubscript 76
     printmessage 178, TAG_NICK_TYPE, BATTLER_ATTACKER, BATTLER_WORK, "NaN", "NaN", "NaN", "NaN" // {STRVAR_1 1, 0, 0} transformed\ninto the {STRVAR_1 15, 1, 0} type!
@@ -1805,7 +1802,7 @@ moveFails:
 ```
 Here, we add 2 ``ifmonstat`` checks to see if the types are both Water or not.  Note that the second one only ever runs if the first one is successful--i.e. if the script execution falls through to ``moveWorks`` (without the jump from the first ``ifmonstat``) then the first Pokémon's type is Water, but the second is different--which still qualifies for what we want to do with it.
 
-Now we need to generate a random type and adjust all of these checks to be against another variable instead of against a constant.  ``ifmonstat`` becomes ``ifmonstat2``, ``changevartomonvalue`` becomes ``changevartomonvalue2``, ``changevar`` becomes ``changevar2``.  A quick documentation addition:
+Now we need to generate a random type and adjust all of these checks to be against another variable instead of against a constant.  ``ifmonstat`` becomes ``ifmonstat2``, ``changemondatabyvalue`` becomes ``changemondatabyvar``, ``changevar`` becomes ``changevar2``.  A quick documentation addition:
 ```
 ifmonstat2 operator, battler, field, variable, address
 ifmonstat except variable-based
@@ -1825,8 +1822,8 @@ setRandomType:
     ifmonstat2 IF_EQUAL, BATTLER_DEFENDER, MON_DATA_TYPE_2, VAR_09, moveFails
 
 moveWorks:
-    changevartomonvalue2 VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, VAR_09
-    changevartomonvalue2 VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, VAR_09
+    changemondatabyvar VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_1, VAR_09
+    changemondatabyvar VAR_OP_SET, BATTLER_DEFENDER, MON_DATA_TYPE_2, VAR_09
     changevar2 VAR_OP_SET, VAR_22, VAR_09
     gotosubscript 76
     printmessage 178, TAG_NICK_TYPE, BATTLER_ATTACKER, BATTLER_WORK, "NaN", "NaN", "NaN", "NaN" // {STRVAR_1 1, 0, 0} transformed\ninto the {STRVAR_1 15, 1, 0} type!
@@ -3081,7 +3078,7 @@ recalculate the turn order of the pokemon?  "value" always seems to be 0x14 exce
 <summary>jumpifvarisvalidbattler - 0x6C</summary>
 
 ```
-exitloopatvalue var, address
+jumpifvarisvalidbattler var, address
 jumps to "address" if "var" contains a valid battler index.  used to jump through all the battlers
 - var is the variable that is the loop index with the battler index
 - address is the location to jump to if "var" has a valid battler index
